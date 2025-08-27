@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MiGestor • Eventos y Finanzas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">MiGestor</div>
+    <nav>
+      <a class="active">Dashboard</a>
+      <a>Eventos</a>
+      <a>Finanzas</a>
+      <a>Reportes</a>
+      <a>Configuración</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1>Gestor de eventos y finanzas</h1>
+      <div class="actions">
+        <input type="search" id="search" placeholder="Buscar eventos..." />
+        <button id="btnNew" class="btn-primary">+ Nuevo evento</button>
+      </div>
+    </header>
+
+    <section class="featured">
+      <div class="section-title">
+        <h2>Eventos</h2>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <!-- Modal crear/editar evento -->
+  <dialog id="eventModal">
+    <form method="dialog" id="eventForm">
+      <h3 id="modalTitle">Nuevo evento</h3>
+
+      <label>
+        Nombre del evento
+        <input type="text" id="evName" required placeholder="Ej. EDC Estrellas #12" />
+      </label>
+
+      <label>
+        Fecha del evento
+        <input type="date" id="evDate" required />
+      </label>
+
+      <div class="imgRow">
+        <img id="preview" alt="Previsualización" />
+        <div class="imgControls">
+          <label class="fileBtn">
+            Cargar imagen
+            <input type="file" id="evImage" accept="image/*" />
+          </label>
+          <button type="button" id="btnResetImg">Usar genérica</button>
+        </div>
+      </div>
+
+      <menu>
+        <button value="cancel" class="btn-secondary">Cancelar</button>
+        <button id="btnSave" class="btn-primary">Guardar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <template id="cardTpl">
+    <article class="card">
+      <img class="card-img" />
+      <div class="card-body">
+        <h4 class="card-title"></h4>
+        <p class="card-sub"></p>
+      </div>
+      <div class="card-footer">
+        <button class="mini edit">Editar</button>
+        <button class="mini del">Eliminar</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
